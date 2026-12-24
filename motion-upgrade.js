@@ -179,7 +179,7 @@
   const dialog = document.createElement('dialog');
   dialog.className = 'project-dialog';
   dialog.setAttribute('aria-labelledby','project-dialog-title');
-  dialog.innerHTML = '<div class="project-dialog__inner"><button class="project-dialog__close" type="button" aria-label="Fechar detalhes">×</button><div class="project-dialog__meta"></div><h2 id="project-dialog-title"></h2><p class="project-dialog__intro"></p><h3>Minha atuação na equipe</h3><p class="project-dialog__role"></p><h3>Tecnologias e práticas</h3><ul class="project-dialog__tags"></ul><p class="project-dialog__note">Projeto institucional descrito sem código ou capturas internas. As imagens da página são ilustrações conceituais.</p></div>';
+  dialog.innerHTML = '<div class="project-dialog__inner"><button class="project-dialog__close" type="button" aria-label="Fechar detalhes">×</button><div class="project-dialog__meta"></div><h2 id="project-dialog-title"></h2><p class="project-dialog__intro"></p><h3>Minha atuação na equipe</h3><p class="project-dialog__role"></p><h3>Tecnologias e práticas</h3><ul class="project-dialog__tags"></ul><p class="project-dialog__note">Projeto institucional descrito sem código ou capturas internas. As marcas públicas exibidas não representam telas dos sistemas.</p></div>';
   document.body.append(dialog);
   dialog.querySelector('button').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });

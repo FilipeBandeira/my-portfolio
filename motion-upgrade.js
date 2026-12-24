@@ -219,7 +219,7 @@
       flow.append(child);
     });
     flow.setAttribute('aria-label','Fluxo conceitual: cidade, missão e recompensa');
-    proposal.append(flow);
+    (proposal.querySelector('.proposal-copy') || proposal).append(flow);
   });
   observeOnce('.proposal', (element) => element.classList.add('is-visible'), .2);
 

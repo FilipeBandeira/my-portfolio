@@ -85,3 +85,22 @@
 @media (max-width: 720px) { .preview .desk .ticker { height: 82px; } .preview .ticker .ticker-item strong { font-size: 13px; } .preview .ticker .ticker-item small { font-size: 10px; } .architecture-visual { min-height: 200px; padding: 18px; } .arch-node { min-width: 70px; font-size: 9px; } .arch-node.focal { min-width: 112px; } .preview .proposal { grid-template-columns: 1fr; padding: 25px; gap: 23px; } .proposal-demo { transform: none; } .tech-wall { grid-template-columns: repeat(6,1fr); gap: 7px; padding: 12px; } .tech-tile { border-radius: 10px; font-size: 13px; } .preview .skillrow { grid-template-columns: 1fr; gap: 10px; } .preview .case-art .case-motto { font-size: 11px; bottom: 27px; left: 12px; max-width: calc(100% - 24px); } .preview .carousel-controls .carousel-progress { width: 60px; } }
 @media (max-width: 390px) { .tech-wall { grid-template-columns: repeat(4,1fr); } .architecture-nodes { gap: 3px; } .arch-node { min-width: 63px; } .arch-node.focal { min-width: 100px; } }
 @media (prefers-reduced-motion: reduce) { .preview .doodle .doodle-face, .preview .tech-tile, .preview .architecture-visual *, .preview .case-art::before, .preview .case-motto { animation: none!important; } }
+/* Public institutional marks replace conceptual application screens. */
+.preview .case-art.brand-art { background: radial-gradient(circle at 50% 43%, #866a5d 0%, #3a393b 64%, #292d2f 100%); }
+.preview .brand-art .brand-orbit { position: absolute; inset: 25px 17% 22px; border: 1px solid #e9c4a65e; border-radius: 50%; animation: brand-orbit 13s linear infinite; }
+.preview .brand-art .brand-orbit::before, .preview .brand-art .brand-orbit::after { content: ''; position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #ffbb88; box-shadow: 0 0 16px #ffad71; top: 15%; left: 13%; }
+.preview .brand-art .brand-orbit::after { top: auto; left: auto; bottom: 10%; right: 12%; background: #f4e8db; }
+@keyframes brand-orbit { to { transform: rotate(360deg); } }
+.brand-plate { position: relative; z-index: 2; display: grid; place-items: center; gap: 3px; width: min(62%, 270px); min-height: 213px; padding: 18px; border-radius: 22px; background: #f9f7f1; box-shadow: 0 22px 40px #1118,0 0 0 1px #ffffff66; animation: brand-lift 4s ease-in-out infinite; }
+.brand-plate img { display: block; width: 100%; height: 154px; object-fit: contain; }
+.brand-plate span { color: #333336; font: 800 13px Inter,Arial,sans-serif; letter-spacing: .09em; }
+.brand-plate.plate-auditor img { height: 140px; max-width: 190px; }
+.brand-plate.plate-nota { width: 190px; min-height: 190px; padding: 10px; background: #fff; }
+.brand-plate.plate-nota img { height: 170px; }
+.brand-plate.plate-rn { width: min(82%, 420px); min-height: 180px; padding: 26px; }
+.brand-plate.plate-rn img { height: 126px; }
+@keyframes brand-lift { 50% { transform: translateY(-9px) rotate(-2deg); box-shadow: 0 30px 48px #1119,0 0 0 1px #ffffff88; } }
+.preview .brand-art .case-motto { bottom: 18px; }
+.preview .brand-art .art-note { font-size: 9px; }
+@media (max-width: 720px) { .brand-plate { min-height: 160px; padding: 14px; } .brand-plate img { height: 116px; } .brand-plate.plate-auditor img { height: 110px; } .brand-plate.plate-nota { width: 140px; min-height: 140px; } .brand-plate.plate-nota img { height: 120px; } .brand-plate.plate-rn { min-height: 120px; width: 80%; padding: 16px; } .brand-plate.plate-rn img { height: 92px; } .preview .brand-art .case-motto { bottom: 12px; } }
+@media (prefers-reduced-motion: reduce) { .preview .brand-art .brand-orbit, .brand-plate { animation: none!important; } }

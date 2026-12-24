@@ -1,0 +1,159 @@
+/* Interactions added to the approved visual concept. */
+.preview .doodle {
+  animation: none;
+  translate: var(--drag-x, 0px) var(--drag-y, 0px);
+  z-index: 4;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.preview .doodle.is-dragging { z-index: 12; cursor: grabbing; }
+.preview .desk .portrait-real {
+  translate: var(--parallax-x, 0px) var(--parallax-y, 0px);
+  transition: translate .25s ease-out;
+}
+.doodle-face {
+  display: inline-block;
+  animation: sticker-drift 5s ease-in-out infinite;
+  transition: transform .32s cubic-bezier(.22,1,.36,1), filter .32s ease;
+}
+.doodle:nth-of-type(3n) .doodle-face { animation-delay: -2.2s; }
+.doodle:nth-of-type(3n + 1) .doodle-face { animation-delay: -3.4s; }
+.preview .doodle:hover .doodle-face,
+.preview .doodle:focus-visible .doodle-face {
+  transform: translateY(-8px) rotate(4deg) scale(1.06);
+  filter: drop-shadow(0 10px 8px #0007);
+}
+.preview .doodle.is-dragging .doodle-face {
+  transform: translateY(-12px) rotate(-5deg) scale(1.1);
+  filter: drop-shadow(0 18px 12px #0008);
+  animation-play-state: paused;
+}
+@keyframes sticker-drift { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+
+/* Headings reveal each word through its own mask, following the reference. */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: .13em;
+  margin-bottom: -.13em;
+}
+.word-inner {
+  display: inline-block;
+  transform: translateY(115%);
+  transition: transform .65s cubic-bezier(.22,1,.36,1);
+  transition-delay: var(--word-delay, 0ms);
+}
+.word-reveal.is-visible .word-inner { transform: translateY(0); }
+
+/* The two identical groups make a seamless, slow-running ribbon. */
+.preview .desk .ticker, .preview .phone .p-ticker {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.ticker-track { display: flex; width: max-content; animation: ticker-run 42s linear infinite; }
+.ticker-group { display: flex; flex: none; align-items: center; gap: clamp(35px,4vw,72px); padding-inline: 35px; }
+.preview .desk .ticker .ticker-group span { flex: none; }
+.preview .desk .ticker .ticker-group b { color: #c7875e; font-weight: 700; }
+.preview .phone .p-ticker .ticker-group { gap: 26px; }
+.preview .phone .p-ticker .ticker-group span { display: inline-block; }
+.ticker:hover .ticker-track, .p-ticker:hover .ticker-track { animation-play-state: paused; }
+@keyframes ticker-run { to { transform: translateX(-50%); } }
+
+/* The process changes from a fixed grid to a purposeful horizontal carousel. */
+.preview .desk .steps {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  padding-bottom: 3px;
+}
+.preview .desk .steps::-webkit-scrollbar,
+.mobile-step-track::-webkit-scrollbar { display: none; }
+.preview .desk .steps .step { flex: 0 0 calc((100% - 42px) / 3); scroll-snap-align: start; min-height: 205px; }
+.mobile-step-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.preview .phone .mobile-step-track .step { flex: 0 0 92%; scroll-snap-align: start; margin: 0; }
+.carousel-controls { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.carousel-controls span { margin-right: auto; font: 12px Consolas, monospace; color: #8c7670; }
+.carousel-controls button { width: 42px; height: 42px; border: 1px solid #9e7966; border-radius: 50%; background: transparent; color: #41332e; font: 30px/1 Arial, sans-serif; cursor: pointer; }
+.carousel-controls button:hover, .carousel-controls button:focus-visible { background: #e99562; color: #15191d; }
+.preview .phone .carousel-controls { margin: 15px 0 0; }
+.preview .phone .carousel-controls span { font-size: 9px; }
+
+/* Duplicate labels slide within a clipping mask on hover and keyboard focus. */
+.roll-mask { position: relative; display: inline-block; overflow: hidden; vertical-align: bottom; }
+.roll-line { display: block; white-space: nowrap; transition: transform .42s cubic-bezier(.22,1,.36,1); }
+.roll-line:last-child { position: absolute; top: 100%; left: 0; }
+.rolling:hover .roll-line, .rolling:focus-visible .roll-line { transform: translateY(-100%); }
+.preview .case-link { display: inline-flex; align-items: center; gap: 5px; border: 0; padding: 0; background: transparent; font: inherit; font-weight: 700; cursor: pointer; }
+
+/* Case rows and mockups get restrained depth and directional entrance. */
+.preview .desk .case,
+.preview .phone .p-case { opacity: 0; translate: 0 30px; transition: opacity .7s ease, translate .7s cubic-bezier(.22,1,.36,1); }
+.preview .desk .case.is-visible,
+.preview .phone .p-case.is-visible { opacity: 1; translate: 0 0; }
+.preview .desk .case:nth-of-type(even) { translate: -24px 0; }
+.preview .desk .case:nth-of-type(odd) { translate: 24px 0; }
+.preview .desk .case.is-visible { translate: 0 0; }
+.preview .case-art .mock-phone,
+.preview .case-art .web-mock { transition: scale .4s cubic-bezier(.22,1,.36,1); }
+.preview .case-art:hover .mock-phone,
+.preview .case-art:hover .web-mock { scale: 1.025; }
+
+/* Proposal: an original, explicitly conceptual three-stage visual. */
+.concept-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 20px; }
+.concept-flow span { padding: 9px 13px; border-radius: 999px; border: 1px solid #d4ae93; background: #f7f5f011; color: #fff4e9; font: 700 12px Inter,Arial,sans-serif; }
+.concept-flow b { color: #e99562; font-size: 19px; opacity: .3; transition: opacity .4s ease, translate .4s ease; }
+.proposal.is-visible .concept-flow b { opacity: 1; translate: 4px 0; }
+.concept-flow b:nth-of-type(2) { transition-delay: .3s; }
+.preview .phone .concept-flow { gap: 5px; }
+.preview .phone .concept-flow span { font-size: 9px; padding: 6px 8px; }
+
+/* A progress line connects the milestones of Filipe's trajectory. */
+.preview .events { position: relative; --timeline-progress: 0%; }
+.preview .events::before, .preview .events::after { content: ''; position: absolute; top: 0; left: 0; width: 2px; height: 100%; background: #dac9b8; }
+.preview .events::after { height: var(--timeline-progress); background: #d77844; transition: height .16s linear; }
+.preview .event { transition: opacity .35s ease, transform .35s ease; }
+.preview .event.is-active { transform: translateX(4px); }
+.preview .event.is-active .period { color: #b75e31; }
+
+/* A compact panel keeps institutional projects descriptive and confidential. */
+.project-dialog { position: fixed; inset: auto 0 0 auto; width: min(560px, 100vw); height: 100dvh; max-height: 100dvh; max-width: none; margin: 0; border: 0; padding: 0; background: #f7f5f0; color: #22262a; box-shadow: -20px 0 55px #0005; }
+.project-dialog[open] { animation: drawer-in .4s cubic-bezier(.22,1,.36,1) both; }
+.project-dialog::backdrop { background: #111417aa; }
+.project-dialog__inner { padding: clamp(30px,5vw,60px); height: 100%; overflow-y: auto; }
+.project-dialog__close { float: right; border: 1px solid #bca999; width: 40px; height: 40px; border-radius: 50%; background: transparent; color: #22262a; font: 28px/1 Arial,sans-serif; cursor: pointer; }
+.project-dialog__meta { margin: 42px 0 16px; color: #b95e32; font: 700 12px Consolas,monospace; letter-spacing: 2px; }
+.project-dialog h2 { font-size: clamp(34px,4vw,52px); letter-spacing: -.05em; margin: 0 0 22px; }
+.project-dialog h3 { font-size: 16px; margin: 28px 0 7px; }
+.project-dialog p { font-size: 16px; line-height: 1.65; color: #5c5450; }
+.project-dialog__tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.project-dialog__tags li { border: 1px solid #d5c5b8; border-radius: 999px; padding: 7px 11px; font-size: 13px; }
+.project-dialog__note { margin-top: 35px; padding-top: 20px; border-top: 1px solid #d5c5b8; font-size: 13px!important; }
+@keyframes drawer-in { from { transform: translateX(100%); opacity: .7; } to { transform: translateX(0); opacity: 1; } }
+
+/* The last content block lifts to reveal the footer behind it. */
+.preview .desk .footer, .preview .phone .p-footer { opacity: 0; translate: 0 18px; transition: opacity .65s ease, translate .65s ease; }
+.preview .desk .footer.is-visible, .preview .phone .p-footer.is-visible { opacity: 1; translate: 0 0; }
+.preview .navlinks span.is-active { color: #e99562; }
+
+@media (max-width: 699px) {
+  .preview .doodle { pointer-events: none; }
+  .project-dialog__inner { padding: 30px 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview .doodle-face, .preview .ticker-track, .preview .orbit { animation: none!important; }
+  .word-inner { transform: none!important; transition: none!important; }
+  .preview .desk .case, .preview .phone .p-case,
+  .preview .desk .footer, .preview .phone .p-footer { opacity: 1!important; translate: 0 0!important; transition: none!important; }
+  .preview .case-art .mock-phone, .preview .case-art .web-mock,
+  .roll-line, .carousel-controls button { transition: none!important; }
+  .preview .events::after { height: 100%!important; }
+  .project-dialog[open] { animation: none!important; }
+}

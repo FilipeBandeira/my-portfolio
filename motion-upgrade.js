@@ -1,0 +1,264 @@
+/* Progressive enhancement for the approved portfolio concept. */
+(() => {
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const observeOnce = (selector, onEnter, threshold = .16) => {
+    const elements = document.querySelectorAll(selector);
+    if (reduceMotion.matches || !('IntersectionObserver' in window)) {
+      elements.forEach(onEnter);
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        onEnter(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { threshold });
+    elements.forEach((element) => observer.observe(element));
+  };
+
+  // Preserve inline emphasis and existing line breaks while masking each word.
+  document.querySelectorAll('.section-title').forEach((heading) => {
+    let index = 0;
+    const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    while (walker.nextNode()) textNodes.push(walker.currentNode);
+    textNodes.forEach((node) => {
+      const fragment = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part || /^\s+$/.test(part)) {
+          fragment.append(document.createTextNode(part));
+          return;
+        }
+        const mask = document.createElement('span');
+        mask.className = 'word-mask';
+        const inner = document.createElement('span');
+        inner.className = 'word-inner';
+        inner.style.setProperty('--word-delay', String(index++ * 35) + 'ms');
+        inner.textContent = part;
+        mask.append(inner);
+        fragment.append(mask);
+      });
+      node.replaceWith(fragment);
+    });
+    heading.classList.add('word-reveal');
+  });
+  observeOnce('.word-reveal', (element) => element.classList.add('is-visible'), .35);
+
+  // The stickers are decorative; dragging works only with a precise pointer.
+  if (matchMedia('(pointer: fine)').matches && !reduceMotion.matches) {
+    let topZ = 10;
+    document.querySelectorAll('.desk .hero-visual .doodle').forEach((sticker) => {
+      const face = document.createElement('span');
+      face.className = 'doodle-face';
+      while (sticker.firstChild) face.append(sticker.firstChild);
+      sticker.append(face);
+      let x = 0, y = 0, startX = 0, startY = 0, baseX = 0, baseY = 0;
+      sticker.addEventListener('pointerdown', (event) => {
+        sticker.setPointerCapture(event.pointerId);
+        sticker.classList.add('is-dragging');
+        sticker.style.zIndex = String(++topZ);
+        startX = event.clientX; startY = event.clientY;
+        baseX = x; baseY = y;
+      });
+      sticker.addEventListener('pointermove', (event) => {
+        if (!sticker.hasPointerCapture(event.pointerId)) return;
+        x = baseX + event.clientX - startX;
+        y = baseY + event.clientY - startY;
+        sticker.style.setProperty('--drag-x', String(x) + 'px');
+        sticker.style.setProperty('--drag-y', String(y) + 'px');
+      });
+      const release = (event) => {
+        if (sticker.hasPointerCapture(event.pointerId)) sticker.releasePointerCapture(event.pointerId);
+        sticker.classList.remove('is-dragging');
+      };
+      sticker.addEventListener('pointerup', release);
+      sticker.addEventListener('pointercancel', release);
+    });
+  }
+
+  // A pair of identical ribbons loops without a visual jump.
+  document.querySelectorAll('.ticker, .p-ticker').forEach((ribbon) => {
+    const group = document.createElement('div');
+    group.className = 'ticker-group';
+    if (ribbon.classList.contains('ticker')) {
+      while (ribbon.firstChild) group.append(ribbon.firstChild);
+    } else {
+      const label = document.createElement('span');
+      label.textContent = ribbon.textContent.replace(/\s+/g, ' ').trim();
+      ribbon.replaceChildren();
+      group.append(label);
+    }
+    const clone = group.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    const track = document.createElement('div');
+    track.className = 'ticker-track';
+    track.append(group, clone);
+    ribbon.append(track);
+  });
+
+  const addControls = (track) => {
+    const controls = document.createElement('div');
+    controls.className = 'carousel-controls';
+    const hint = document.createElement('span');
+    hint.textContent = 'Deslize para explorar as etapas';
+    controls.append(hint);
+    [['-1','‹','Etapa anterior'],['1','›','Próxima etapa']].forEach(([direction, glyph, label]) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = glyph;
+      button.setAttribute('aria-label', label);
+      button.addEventListener('click', () => {
+        track.scrollBy({ left: Number(direction) * track.clientWidth * .8,
+          behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+      });
+      controls.append(button);
+    });
+    track.after(controls);
+  };
+  const desktopTrack = document.querySelector('.desk .steps');
+  if (desktopTrack) { desktopTrack.setAttribute('aria-label','Etapas do processo'); desktopTrack.tabIndex = 0; addControls(desktopTrack); }
+  const mobileProcess = [...document.querySelectorAll('.phone section')].find((section) =>
+    section.textContent.includes('02 / COMO TRABALHO'));
+  if (mobileProcess) {
+    const mobileTrack = document.createElement('div');
+    mobileTrack.className = 'mobile-step-track';
+    mobileTrack.setAttribute('aria-label','Etapas do processo; deslize para ver mais');
+    mobileTrack.tabIndex = 0;
+    mobileProcess.querySelectorAll(':scope > .step').forEach((card) => mobileTrack.append(card));
+    mobileProcess.append(mobileTrack);
+    addControls(mobileTrack);
+  }
+
+  // Two label copies exchange places inside a mask on hover and keyboard focus.
+  document.querySelectorAll('.button, .case-link, .labelpill').forEach((element) => {
+    if (element.querySelector('.roll-mask')) return;
+    const raw = element.textContent.trim();
+    const arrow = raw.endsWith('↗') ? ' ↗' : '';
+    const label = arrow ? raw.slice(0,-1).trim() : raw;
+    const mask = document.createElement('span');
+    mask.className = 'roll-mask';
+    [false,true].forEach((hidden) => {
+      const line = document.createElement('span');
+      line.className = 'roll-line';
+      line.textContent = label;
+      if (hidden) line.setAttribute('aria-hidden','true');
+      mask.append(line);
+    });
+    element.replaceChildren(mask);
+    if (arrow) {
+      const icon = document.createElement('span');
+      icon.textContent = arrow;
+      icon.setAttribute('aria-hidden','true');
+      element.append(icon);
+    }
+    element.classList.add('rolling');
+  });
+
+  const cases = {
+    'App Auditor': {
+      category: 'SEFAZ-RN · MOBILE · EQUIPE',
+      intro: 'Aplicativo móvel de apoio ao trabalho de auditoria. Projeto institucional desenvolvido em equipe.',
+      role: 'Participei da análise, implementação, testes e evolução de funcionalidades, conectando interfaces, APIs, dados e regras de negócio.',
+      tags: ['C#','.NET MAUI','APIs REST','SQL']
+    },
+    'Nota Potiguar': {
+      category: 'SEFAZ-RN · MOBILE · EQUIPE',
+      intro: 'Redesenvolvimento do aplicativo Nota Potiguar em uma equipe multidisciplinar.',
+      role: 'Atuei em interfaces, integrações, validações e funcionalidades ligadas à experiência do usuário, trabalhando em frontend, backend e regras de negócio.',
+      tags: ['C#','.NET MAUI','APIs','Interfaces']
+    },
+    'Extranet': {
+      category: 'SEFAZ-RN · WEB · EQUIPE',
+      intro: 'Aplicação web associada ao App Auditor, apresentada aqui sem telas internas ou código institucional.',
+      role: 'Participei da manutenção e evolução de funcionalidades no frontend e backend, com atenção a integrações, correções e regras de acesso.',
+      tags: ['C#','ASP.NET','SQL','Web']
+    }
+  };
+  const dialog = document.createElement('dialog');
+  dialog.className = 'project-dialog';
+  dialog.setAttribute('aria-labelledby','project-dialog-title');
+  dialog.innerHTML = '<div class="project-dialog__inner"><button class="project-dialog__close" type="button" aria-label="Fechar detalhes">×</button><div class="project-dialog__meta"></div><h2 id="project-dialog-title"></h2><p class="project-dialog__intro"></p><h3>Minha atuação na equipe</h3><p class="project-dialog__role"></p><h3>Tecnologias e práticas</h3><ul class="project-dialog__tags"></ul><p class="project-dialog__note">Projeto institucional descrito sem código ou capturas internas. As imagens da página são ilustrações conceituais.</p></div>';
+  document.body.append(dialog);
+  dialog.querySelector('button').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+  document.querySelectorAll('.case-link').forEach((old) => {
+    const card = old.closest('.case, .p-case');
+    const title = card?.querySelector('h3')?.textContent.trim();
+    const data = cases[title];
+    if (!data) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = old.className;
+    button.innerHTML = old.innerHTML;
+    old.replaceWith(button); // Removes the draft's old scroll-to-trajectory handler.
+    button.addEventListener('click', () => {
+      dialog.querySelector('.project-dialog__meta').textContent = data.category;
+      dialog.querySelector('h2').textContent = title;
+      dialog.querySelector('.project-dialog__intro').textContent = data.intro;
+      dialog.querySelector('.project-dialog__role').textContent = data.role;
+      dialog.querySelector('ul').replaceChildren(...data.tags.map((tag) => {
+        const item = document.createElement('li');
+        item.textContent = tag;
+        return item;
+      }));
+      dialog.showModal();
+    });
+  });
+  observeOnce('.case, .p-case', (element) => element.classList.add('is-visible'), .12);
+
+  // Conceptual flow, with no suggestion that Gamificação 2.0 is in production.
+  document.querySelectorAll('.proposal').forEach((proposal) => {
+    const flow = document.createElement('div');
+    flow.className = 'concept-flow';
+    ['Cidade','→','Missão','→','Recompensa'].forEach((part) => {
+      const child = document.createElement(part === '→' ? 'b' : 'span');
+      child.textContent = part;
+      if (part === '→') child.setAttribute('aria-hidden','true');
+      flow.append(child);
+    });
+    flow.setAttribute('aria-label','Fluxo conceitual: cidade, missão e recompensa');
+    proposal.append(flow);
+  });
+  observeOnce('.proposal', (element) => element.classList.add('is-visible'), .2);
+
+  // Progress is based on actual scroll position and never implies dates/results.
+  const timelines = [...document.querySelectorAll('.events')];
+  let ticking = false;
+  const updateProgress = () => {
+    timelines.forEach((list) => {
+      const rect = list.getBoundingClientRect();
+      const progress = Math.max(0,Math.min(1,(innerHeight*.65 - rect.top) / Math.max(1,rect.height)));
+      list.style.setProperty('--timeline-progress',String(progress*100)+'%');
+      list.querySelectorAll('.event').forEach((item) =>
+        item.classList.toggle('is-active',item.getBoundingClientRect().top < innerHeight*.7));
+    });
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateProgress); } }, {passive:true});
+  updateProgress();
+
+  observeOnce('.footer, .p-footer', (element) => element.classList.add('is-visible'), .1);
+
+  const stage = document.querySelector('.desk .hero-visual');
+  if (stage && !reduceMotion.matches && matchMedia('(pointer: fine)').matches) {
+    stage.addEventListener('pointermove', (event) => {
+      const rect = stage.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width - .5) * 12;
+      const y = ((event.clientY - rect.top) / rect.height - .5) * 12;
+      stage.style.setProperty('--parallax-x', String(x) + 'px');
+      stage.style.setProperty('--parallax-y', String(y) + 'px');
+    });
+    stage.addEventListener('pointerleave', () => {
+      stage.style.setProperty('--parallax-x','0px');
+      stage.style.setProperty('--parallax-y','0px');
+    });
+  }
+
+  // The mockup number was placeholder data; avoid implying a real metric.
+  document.querySelectorAll('.phone-stat b').forEach((number) => {
+    if (number.textContent.trim() === '12') number.textContent = '→';
+  });
+
+})();

@@ -105,3 +105,71 @@
 @media (max-width: 720px) { .brand-plate { min-height: 160px; padding: 14px; } .brand-plate img { height: 116px; } .brand-plate.plate-auditor img { height: 110px; } .brand-plate.plate-nota { width: 140px; min-height: 140px; } .brand-plate.plate-nota img { height: 120px; } .brand-plate.plate-rn { min-height: 120px; width: 80%; padding: 16px; } .brand-plate.plate-rn img { height: 92px; } .preview .brand-art .case-motto { bottom: 12px; } }
 @media (prefers-reduced-motion: reduce) { .preview .brand-art .brand-orbit, .brand-plate { animation: none!important; } }
 .brand-plate.plate-auditor { background: #202c3a; }
+
+/* Continuous editorial ribbon: only original public marks, no captions. */
+.preview .desk .ticker { height: 112px; background: #ebe7e0; border-block: 1px solid #e0d7cd; }
+.preview .ticker-track { animation-duration: 30s; }
+.preview .ticker-group { gap: clamp(34px, 4vw, 64px); padding-inline: clamp(17px, 2vw, 34px); }
+.preview .ticker .ticker-item { width: clamp(132px, 14vw, 180px); height: 76px; flex: none; display: grid; place-items: center; border-radius: 18px; background: #fff9; box-shadow: 0 7px 20px #1d222511; transition: box-shadow .35s, transform .35s; }
+.preview .ticker .ticker-item img { display: block; max-width: 85%; max-height: 56px; width: auto; height: auto; object-fit: contain; }
+.preview .ticker .ticker-item.brand-0 img { max-width: 90%; }
+.preview .ticker .ticker-item.brand-2 img { max-height: 65px; }
+.preview .ticker .ticker-item:hover { transform: translateY(-5px); box-shadow: 0 15px 30px #1d22252b; }
+
+/* The cards travel steadily; the duplicated set wraps at an identical frame. */
+.preview .desk .steps { scroll-snap-type: none; scroll-behavior: auto; }
+.preview .desk .steps .step { scroll-snap-align: none; transition: transform .38s, box-shadow .38s, border-color .38s; }
+.preview .desk .steps .step:hover { transform: translateY(-8px); border-color: #d89670; box-shadow: 0 19px 35px #a96b4d35, 0 0 0 1px #e0a07d66; }
+.preview .carousel-controls .carousel-progress { display: none; }
+.preview .carousel-controls button { width: 48px; height: 48px; font-size: 34px; border-width: 2px; box-shadow: 0 4px 12px #865c4520; transition: transform .25s, background .25s, box-shadow .25s; }
+.preview .carousel-controls button:hover { transform: scale(1.1); box-shadow: 0 9px 18px #9e694c40; }
+
+/* Only the project mark is placed in each institutional art panel. */
+.preview .brand-art .case-motto, .preview .brand-art .art-note { display: none; }
+.preview .brand-art .brand-plate { transition: filter .35s, scale .35s; }
+.preview .brand-art:hover .brand-plate { filter: drop-shadow(0 0 17px #ffb58b99); scale: 1.05; }
+.preview .brand-art:hover { box-shadow: inset 0 0 45px #e9956240, 0 18px 38px #090d1099; }
+
+/* One consistent, bolder arrow treatment for the secondary projects. */
+.preview .mini-projects .mini-head i { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; border: 2px solid #e1a177; border-radius: 50%; color: #f7e6d7; }
+.preview .mini-projects .mini-head i svg { display: block; width: 26px; height: 26px; }
+.preview .mini-projects a { transition: transform .3s, border-color .3s, box-shadow .3s, background .3s; }
+.preview .mini-projects a:hover { background: #463a35; box-shadow: 0 16px 35px #090d10a3, 0 0 0 1px #e9956270; }
+.preview .mini-projects a:hover .mini-head i { transform: translate(3px,-3px); }
+
+/* Rail and all marker centers share the same x coordinate. */
+.preview .events { --rail-x: 10px; padding-left: 37px; }
+.preview .events::before, .preview .events::after { left: calc(var(--rail-x) - 1px); top: var(--rail-top,15px); height: var(--rail-height,80%); width: 2px; }
+.preview .events::after { height: var(--rail-progress,0px); }
+.preview .event::before { left: calc(var(--rail-x) - 37px - 10px); top: 5px; width: 20px; height: 20px; border-width: 3px; }
+.preview .event:hover h3 { color: #a64e2c; }
+
+/* Individual brand icons match the GitHub profile and gain clear hover lighting. */
+.tech-wall { overflow: hidden; }
+.tech-tile { background: #303741; border-color: #ffffff18; box-shadow: 0 6px 0 #0003, inset 0 1px #fff2; letter-spacing: normal; }
+.tech-tile img { display: block; width: min(72%, 52px); aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 3px 4px #0006); transition: filter .3s, scale .3s; }
+.tech-tile:hover { background: #3d4550; box-shadow: 0 17px 27px #0009, 0 0 23px #e9956270, inset 0 0 0 1px #ffcbaa55; }
+.tech-tile:hover img { scale: 1.13; filter: drop-shadow(0 0 10px #ffe0b4aa); }
+
+/* Extra illustrated stickers float around the portrait. */
+.preview .hero-visual .d9, .preview .hero-visual .d10, .preview .hero-visual .d11, .preview .hero-visual .d12 { width: 45px; height: 45px; z-index: 3; cursor: grab; }
+.preview .hero-visual .d9 { left: 10px; top: 105px; rotate: -10deg; }
+.preview .hero-visual .d10 { right: 2px; top: 97px; rotate: 12deg; }
+.preview .hero-visual .d11 { left: 4px; bottom: 91px; rotate: 8deg; }
+.preview .hero-visual .d12 { right: 14px; bottom: 72px; rotate: -12deg; }
+.preview .hero-visual .doodle svg { width: 100%; height: 100%; overflow: visible; stroke: #f7f5f0; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(3px 3px 0 #d18a5c); }
+.preview .hero-visual .doodle:hover .doodle-face { filter: drop-shadow(0 0 13px #f2ab74); scale: 1.18; }
+@media (max-width: 720px) {
+  .preview .desk .ticker { height: 82px; }
+  .preview .ticker .ticker-item { width: 118px; height: 62px; }
+  .preview .ticker .ticker-item img { max-height: 43px; }
+  .preview .hero-visual .d9 { left: 1px; top: 86px; }
+  .preview .hero-visual .d10 { right: 0; top: 75px; }
+  .preview .hero-visual .d11, .preview .hero-visual .d12 { display: none; }
+  .preview .hero-visual .d9, .preview .hero-visual .d10 { width: 30px; height: 30px; }
+  .tech-tile img { width: 77%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview .ticker-track, .preview .tech-tile { animation: none!important; }
+  .preview .desk .steps { scroll-snap-type: x proximity; }
+}

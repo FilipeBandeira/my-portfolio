@@ -5,37 +5,50 @@
   if (track) {
     const controls = track.nextElementSibling;
     const hint = controls?.querySelector('span');
-    if (hint) hint.textContent = 'Etapas em movimento · passe o cursor para pausar';
-    const progress = document.createElement('span');
-    progress.className = 'carousel-progress';
-    progress.setAttribute('aria-hidden', 'true');
-    controls?.insertBefore(progress, controls.querySelector('button'));
+    if (hint) hint.textContent = 'Etapas em movimento contínuo · passe o cursor para pausar';
     const cards = [...track.children];
-    let timer;
+    cards.forEach((card) => {
+      const clone = card.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.inert = true;
+      track.append(clone);
+    });
+    let cycleWidth = 0;
     let paused = false;
-    const cardPosition = (card) => card.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
-    const currentIndex = () => cards.reduce((best, card, i) =>
-      Math.abs(cardPosition(card) - track.scrollLeft) < Math.abs(cardPosition(cards[best]) - track.scrollLeft) ? i : best, 0);
-    const refresh = () => progress.style.setProperty('--step-progress', `${(currentIndex() + 1) / cards.length * 100}%`);
-    const next = () => {
-      if (paused || document.hidden || reduced.matches) return;
-      const index = currentIndex();
-      track.scrollTo({left: index >= cards.length - 3 ? 0 : cardPosition(cards[index + 1]), behavior: 'smooth'});
-      setTimeout(refresh, 500);
+    let resumeTimer;
+    let lastFrame = 0;
+    const measure = () => {
+      cycleWidth = track.children[cards.length].offsetLeft - cards[0].offsetLeft;
+      if (cycleWidth && track.scrollLeft >= cycleWidth) track.scrollLeft -= cycleWidth;
     };
-    const stop = () => { paused = true; clearInterval(timer); };
-    const start = () => { paused = false; clearInterval(timer); if (!reduced.matches) timer = setInterval(next, 3200); };
-    track.addEventListener('scroll', refresh, {passive: true});
+    const wrap = () => {
+      if (cycleWidth && track.scrollLeft >= cycleWidth) track.scrollLeft -= cycleWidth;
+    };
+    const animate = (time) => {
+      if (!lastFrame) lastFrame = time;
+      const delta = Math.min(time - lastFrame, 64);
+      lastFrame = time;
+      if (!paused && !document.hidden && !reduced.matches && cycleWidth) {
+        track.scrollLeft += delta * .038;
+        wrap();
+      }
+      requestAnimationFrame(animate);
+    };
+    const stop = () => { paused = true; clearTimeout(resumeTimer); };
+    const start = () => { paused = false; lastFrame = 0; };
+    track.addEventListener('scroll', wrap, {passive: true});
     track.addEventListener('mouseenter', stop);
     track.addEventListener('mouseleave', start);
     track.addEventListener('focusin', stop);
     track.addEventListener('focusout', (event) => { if (!track.contains(event.relatedTarget)) start(); });
+    track.addEventListener('pointerdown', stop);
+    track.addEventListener('pointerup', () => { resumeTimer = setTimeout(start, 1800); });
     controls?.addEventListener('mouseenter', stop);
     controls?.addEventListener('mouseleave', start);
-    controls?.addEventListener('click', () => { stop(); setTimeout(start, 4500); });
-    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
-    reduced.addEventListener('change', () => reduced.matches ? stop() : start());
-    refresh(); start();
+    controls?.addEventListener('click', () => { stop(); resumeTimer = setTimeout(start, 4500); });
+    addEventListener('resize', measure);
+    measure();
+    requestAnimationFrame(animate);
   }
 
   const messages = {

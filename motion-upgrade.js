@@ -212,13 +212,13 @@
   document.querySelectorAll('.proposal').forEach((proposal) => {
     const flow = document.createElement('div');
     flow.className = 'concept-flow';
-    ['Cidade','→','Missão','→','Recompensa'].forEach((part) => {
+    ['Cidadania fiscal','→','Missão','→','Recompensa'].forEach((part) => {
       const child = document.createElement(part === '→' ? 'b' : 'span');
       child.textContent = part;
       if (part === '→') child.setAttribute('aria-hidden','true');
       flow.append(child);
     });
-    flow.setAttribute('aria-label','Fluxo conceitual: cidade, missão e recompensa');
+    flow.setAttribute('aria-label','Fluxo conceitual: cidadania fiscal, missão e recompensa');
     (proposal.querySelector('.proposal-copy') || proposal).append(flow);
   });
   observeOnce('.proposal', (element) => element.classList.add('is-visible'), .2);
@@ -229,14 +229,22 @@
   const updateProgress = () => {
     timelines.forEach((list) => {
       const rect = list.getBoundingClientRect();
-      const progress = Math.max(0,Math.min(1,(innerHeight*.65 - rect.top) / Math.max(1,rect.height)));
-      list.style.setProperty('--timeline-progress',String(progress*100)+'%');
+      const entries = [...list.querySelectorAll('.event')];
+      const first = entries[0]?.getBoundingClientRect();
+      const last = entries.at(-1)?.getBoundingClientRect();
+      const railTop = first ? first.top - rect.top + 15 : 0;
+      const railHeight = last ? Math.max(0, last.top - first.top) : 0;
+      list.style.setProperty('--rail-top', `${railTop}px`);
+      list.style.setProperty('--rail-height', `${railHeight}px`);
+      const progress = Math.max(0,Math.min(1,(innerHeight*.65 - rect.top - railTop) / Math.max(1,railHeight)));
+      list.style.setProperty('--rail-progress', `${railHeight * progress}px`);
       list.querySelectorAll('.event').forEach((item) =>
         item.classList.toggle('is-active',item.getBoundingClientRect().top < innerHeight*.7));
     });
     ticking = false;
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateProgress); } }, {passive:true});
+  addEventListener('resize', updateProgress);
   updateProgress();
 
   observeOnce('.footer, .p-footer', (element) => element.classList.add('is-visible'), .1);

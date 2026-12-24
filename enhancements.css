@@ -104,3 +104,4 @@
 .preview .brand-art .art-note { font-size: 9px; }
 @media (max-width: 720px) { .brand-plate { min-height: 160px; padding: 14px; } .brand-plate img { height: 116px; } .brand-plate.plate-auditor img { height: 110px; } .brand-plate.plate-nota { width: 140px; min-height: 140px; } .brand-plate.plate-nota img { height: 120px; } .brand-plate.plate-rn { min-height: 120px; width: 80%; padding: 16px; } .brand-plate.plate-rn img { height: 92px; } .preview .brand-art .case-motto { bottom: 12px; } }
 @media (prefers-reduced-motion: reduce) { .preview .brand-art .brand-orbit, .brand-plate { animation: none!important; } }
+.brand-plate.plate-auditor { background: #202c3a; }

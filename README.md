@@ -17,10 +17,10 @@ A faixa contínua usa marcas obtidas de páginas oficiais: [Governo do RN](https
 
 ## Implementação
 
-HTML, CSS e JavaScript sem servidor, banco de dados ou dependências de build. A página usa animações de entrada, elementos decorativos arrastáveis, faixa contínua automática, carrossel contínuo do processo com pausa na interação, detalhes dos projetos em painéis, simulação conceitual de cidades e navegação responsiva. `prefers-reduced-motion` reduz os efeitos para quem solicita menos movimento.
+HTML, CSS e JavaScript sem servidor, banco de dados ou dependências de build. A página usa animações de entrada, retrato sem símbolos sobrepostos, faixa de marcas contínua automática, carrossel contínuo do processo com pausa na interação, detalhes dos projetos em painéis, simulação conceitual de cidades e navegação responsiva para celular, tablet e desktop. `prefers-reduced-motion` reduz os efeitos para quem solicita menos movimento.
 
 Para testar localmente, abra `index.html` ou sirva esta pasta com um servidor estático, por exemplo `python -m http.server 8000`. O GitHub Pages publica a branch `main`, pasta `/ (root)`.
 
 ## Manutenção
 
-Os textos e as ilustrações estão em `index.html`; as regras visuais em `production.css`, `motion-upgrade.css` e `enhancements.css`; os comportamentos em `production.js`, `motion-upgrade.js` e `enhancements.js`. Atualize as descrições profissionais conforme os projetos evoluírem e mantenha a distinção entre projetos institucionais, proposta e repositórios públicos.
+Os textos e as ilustrações estão em `index.html`; as regras visuais em `production.css`, `motion-upgrade.css`, `enhancements.css` e `responsive.css`; os comportamentos em `production.js`, `motion-upgrade.js` e `enhancements.js`. Atualize as descrições profissionais conforme os projetos evoluírem e mantenha a distinção entre projetos institucionais, proposta e repositórios públicos.

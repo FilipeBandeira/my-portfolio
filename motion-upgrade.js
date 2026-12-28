@@ -149,7 +149,8 @@
     element.replaceChildren(mask);
     if (arrow) {
       const icon = document.createElement('span');
-      icon.textContent = arrow;
+      icon.className = 'direction-icon';
+      icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M5 19 19 5M8 5h11v11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       icon.setAttribute('aria-hidden','true');
       element.append(icon);
     }

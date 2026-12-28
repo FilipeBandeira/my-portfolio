@@ -28,7 +28,7 @@
       if (!lastFrame) lastFrame = time;
       const delta = Math.min(time - lastFrame, 64);
       lastFrame = time;
-      if (!paused && !document.hidden && !reduced.matches && cycleWidth) {
+      if (!paused && !document.hidden && !document.documentElement.classList.contains('motion-paused') && cycleWidth) {
         track.scrollLeft += delta * .038;
         wrap();
       }
@@ -51,21 +51,40 @@
     requestAnimationFrame(animate);
   }
 
-  const messages = {
-    Natal: 'Uma missão para a região onde você está hoje.',
-    Mossoró: 'Uma missão pensada para a economia local de Mossoró.',
-    Caicó: 'Uma missão regional que valoriza o comércio de Caicó.'
-  };
-  document.querySelectorAll('.demo-cities button').forEach((button) => {
-    button.setAttribute('aria-pressed', String(button.classList.contains('selected')));
+  const motionButton = document.querySelector('.motion-toggle');
+  motionButton?.addEventListener('click', () => {
+    const paused = document.documentElement.classList.toggle('motion-paused');
+    motionButton.setAttribute('aria-pressed', String(paused));
+    motionButton.textContent = paused ? 'Retomar movimento automático' : 'Pausar movimento automático';
+  });
+
+  const art = document.querySelector('#proposal-art');
+  const artOpen = document.querySelector('.art-open');
+  const names = {'6':'Missões', '9':'Carteira', '10':'Recompensas'};
+  let selectedArt = '6';
+  document.querySelectorAll('[data-art]').forEach(button => {
     button.addEventListener('click', () => {
-      document.querySelectorAll('.demo-cities button').forEach((other) => {
-        other.classList.toggle('selected', other === button);
-        other.setAttribute('aria-pressed', String(other === button));
-      });
-      document.querySelector('.demo-mission em').textContent = messages[button.dataset.city];
+      selectedArt = button.dataset.art;
+      document.querySelectorAll('[data-art]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+      art.src = `assets/inovafaz/slide-${selectedArt}.webp`;
+      art.alt = `Arte original de ${names[selectedArt]}, apresentada por Filipe no InovaFAZ`;
+      artOpen.setAttribute('aria-label', `Ampliar arte de ${names[selectedArt]}`);
     });
   });
+  if (artOpen) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'art-dialog';
+    dialog.setAttribute('aria-label', 'Arte original do InovaFAZ ampliada');
+    dialog.innerHTML = '<button class="art-close" type="button" aria-label="Fechar arte ampliada">Fechar</button><img alt="">';
+    document.body.append(dialog);
+    dialog.querySelector('button').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    artOpen.addEventListener('click', () => {
+      const image = dialog.querySelector('img');
+      image.src = art.src; image.alt = art.alt;
+      dialog.showModal();
+    });
+  }
 
   document.querySelectorAll('.tech-tile').forEach((tile, i) => {
     tile.style.setProperty('--tile-index', i);

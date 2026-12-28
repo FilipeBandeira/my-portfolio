@@ -139,3 +139,68 @@
 @media (prefers-reduced-motion: reduce) {
   .preview .button, .preview .case .case-link, .preview .ticker .ticker-item { transition: none; }
 }
+
+/* Unclipped text: words rise and fade without cutting glyphs or accents. */
+.preview .word-mask { overflow: visible; padding: 0; margin: 0; vertical-align: baseline; }
+.preview .word-inner { opacity: 0; transform: translateY(.35em); transition: opacity .55s ease, transform .55s ease; transition-delay: var(--word-delay,0ms); }
+.preview .word-reveal.is-visible .word-inner { opacity: 1; transform: none; }
+.preview .roll-mask { padding-inline: .1em; margin-inline: -.1em; line-height: 1.35; }
+
+/* A simple rectangular portrait with consistent corners on every screen. */
+.preview .desk .hero-visual .portrait-real {
+  border-radius: 24px;
+  border: 3px solid #f7f5f0;
+  box-shadow: 10px 12px 0 #a96e5938, 0 20px 45px #11141766;
+}
+
+/* The logo ribbon has breathing room and runs on mouse and touch devices. */
+.preview .desk .ticker { height: auto; padding-block: 26px; }
+.preview .ticker-track, .preview .ticker:hover .ticker-track {
+  animation: ticker-run 30s linear infinite !important;
+  animation-play-state: running !important;
+  will-change: transform;
+}
+.motion-paused .preview .ticker-track { animation-play-state: paused !important; }
+.motion-toolbar { display: flex; justify-content: flex-end; padding: 0 24px 12px; background: #ebe7e0; }
+.motion-toggle { border: 0; border-bottom: 1px solid currentColor; background: transparent; color: #65564b; padding: 6px 0; font: 12px/1.5 Inter,Arial,sans-serif; cursor: pointer; }
+.motion-toggle:focus-visible { outline: 2px solid #b95e32; outline-offset: 4px; }
+
+/* Space inside the scroll viewport keeps lifted cards and shadows visible. */
+.preview .desk .steps { padding: 20px 8px 48px; margin: -20px -8px -28px; }
+.preview .carousel-controls button { display: grid; place-items: center; padding: 0; flex: 0 0 48px; line-height: 1; }
+.preview .carousel-controls button svg { display: block; width: 24px; height: 24px; }
+.preview .concept-flow { display: grid; grid-template-columns: minmax(0,1.5fr) 20px minmax(0,1fr) 20px minmax(0,1.2fr); gap: 8px; max-width: 440px; align-items: center; }
+.preview .concept-flow span { display: grid; place-items: center; min-height: 40px; padding: 8px; text-align: center; line-height: 1.25; }
+.preview .concept-flow b { display: grid; place-items: center; width: 20px; height: 20px; translate: none; }
+.preview .concept-flow b svg { display: block; width: 20px; height: 20px; }
+.preview .proposal.is-visible .concept-flow b { translate: none; }
+
+/* The animated milestone dots stand alone, as requested. */
+.preview .events::before, .preview .events::after { content: none; display: none; }
+
+/* Original presentation artwork, with full-size inspection on any device. */
+.preview .proposal { grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; }
+.proposal-gallery { min-width: 0; }
+.art-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.art-tabs button { border: 1px solid #b99478; border-radius: 999px; background: transparent; color: #f7f5f0; padding: 10px 16px; font: 600 13px/1.2 Inter,Arial,sans-serif; cursor: pointer; }
+.art-tabs button[aria-pressed="true"] { background: #e99562; border-color: #e99562; color: #1e2226; }
+.art-open { display: block; width: 100%; padding: 12px; border: 1px solid #ad8b70; border-radius: 20px; background: #172f49; cursor: zoom-in; overflow: hidden; }
+.art-open img { display: block; width: 100%; height: auto; aspect-ratio: 1.2; object-fit: contain; border-radius: 12px; }
+.preview .proposal .art-caption { margin: 12px 0 0; font-size: 12px; color: #d8c6b8; }
+.art-dialog { width: min(1050px,96vw); max-width: 96vw; max-height: 94dvh; padding: 54px 16px 16px; border: 1px solid #a98160; border-radius: 18px; background: #141b24; color: white; }
+.art-dialog::backdrop { background: #080d13d9; }
+.art-dialog img { display: block; width: 100%; height: min(78dvh,980px); object-fit: contain; }
+.art-close { position: absolute; top: 12px; right: 16px; border: 1px solid #dbc8b9; border-radius: 999px; padding: 8px 18px; background: #f7f5f0; color: #222; cursor: pointer; }
+.art-tabs button:focus-visible, .art-open:focus-visible, .art-close:focus-visible { outline: 3px solid #f7cfac; outline-offset: 3px; }
+@media (max-width: 1050px) { .preview .proposal { grid-template-columns: 1fr; } .proposal-gallery { width: 100%; max-width: 680px; margin-inline: auto; } }
+@media (max-width: 720px) {
+  .preview .desk .ticker { padding-block: 24px; }
+  .motion-toolbar { justify-content: center; padding-bottom: 14px; }
+  .preview .concept-flow { gap: 5px; grid-template-columns: minmax(0,1.5fr) 18px minmax(0,1fr) 18px minmax(0,1.2fr); }
+  .preview .concept-flow span { font-size: 11px; padding: 7px 4px; }
+  .preview .concept-flow b, .preview .concept-flow b svg { width: 18px; height: 18px; }
+  .art-tabs { gap: 6px; }
+  .art-tabs button { padding: 9px 12px; font-size: 12px; }
+  .art-open { padding: 7px; border-radius: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .preview .word-inner { opacity: 1; } }

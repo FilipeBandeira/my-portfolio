@@ -107,7 +107,7 @@
     [['-1','‹','Etapa anterior'],['1','›','Próxima etapa']].forEach(([direction, glyph, label]) => {
       const button = document.createElement('button');
       button.type = 'button';
-      button.textContent = glyph;
+      button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${direction === '-1' ? 'M14 6 8 12l6 6' : 'M10 6l6 6-6 6'}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
       button.setAttribute('aria-label', label);
       button.addEventListener('click', () => {
         track.scrollBy({ left: Number(direction) * track.clientWidth * .8,
@@ -216,7 +216,7 @@
     ['Cidadania fiscal','→','Missão','→','Recompensa'].forEach((part) => {
       const child = document.createElement(part === '→' ? 'b' : 'span');
       child.textContent = part;
-      if (part === '→') child.setAttribute('aria-hidden','true');
+      if (part === '→') { child.setAttribute('aria-hidden','true'); child.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
       flow.append(child);
     });
     flow.setAttribute('aria-label','Fluxo conceitual: cidadania fiscal, missão e recompensa');

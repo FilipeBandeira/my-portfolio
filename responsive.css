@@ -71,7 +71,7 @@
 
 /* A restrained trajectory: a single rail through the center of each marker. */
 .preview .journey::after { content: none; }
-.preview .events { --rail-x: 12px; --event-indent: 50px; padding-left: var(--event-indent); }
+.preview .events { --rail-x: 12px; --event-indent: 58px; padding-left: var(--event-indent); }
 .preview .events::before, .preview .events::after { left: calc(var(--rail-x) - 1px); }
 .preview .event::before { left: calc(var(--rail-x) - var(--event-indent) - 10px); }
 .preview .event.is-active { transform: none; }

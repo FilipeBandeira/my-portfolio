@@ -5,7 +5,7 @@
   if (track) {
     const controls = track.nextElementSibling;
     const hint = controls?.querySelector('span');
-    if (hint) hint.textContent = 'Etapas em movimento contínuo · passe o cursor para pausar';
+    if (hint) hint.textContent = 'Deslize para explorar as etapas';
     const cards = [...track.children];
     cards.forEach((card) => {
       const clone = card.cloneNode(true);

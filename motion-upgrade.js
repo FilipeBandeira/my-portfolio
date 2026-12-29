@@ -158,29 +158,105 @@
   });
 
   const cases = {
-    'App Auditor': {
-      category: 'SEFAZ-RN · MOBILE · EQUIPE',
-      intro: 'Aplicativo móvel de apoio ao trabalho de auditoria. Projeto institucional desenvolvido em equipe.',
-      role: 'Participei da análise, implementação, testes e evolução de funcionalidades, conectando interfaces, APIs, dados e regras de negócio.',
-      tags: ['C#','.NET MAUI','APIs REST','SQL']
-    },
-    'Nota Potiguar': {
-      category: 'SEFAZ-RN · MOBILE · EQUIPE',
-      intro: 'Redesenvolvimento do aplicativo Nota Potiguar em uma equipe multidisciplinar.',
-      role: 'Atuei em interfaces, integrações, validações e funcionalidades ligadas à experiência do usuário, trabalhando em frontend, backend e regras de negócio.',
-      tags: ['C#','.NET MAUI','APIs','Interfaces']
-    },
-    'Extranet': {
-      category: 'SEFAZ-RN · WEB · EQUIPE',
-      intro: 'Aplicação web associada ao App Auditor, apresentada aqui sem telas internas ou código institucional.',
-      role: 'Participei da manutenção e evolução de funcionalidades no frontend e backend, com atenção a integrações, correções e regras de acesso.',
-      tags: ['C#','ASP.NET','SQL','Web']
-    }
-  };
+  "App Auditor": {
+    "category": "SEFAZ-RN · MOBILE E BACKEND · EQUIPE",
+    "intro": "Aplicativo da SEFAZ-RN voltado ao apoio às atividades dos auditores fiscais. Reúne consultas fiscais e procedimentos que conectam o trabalho em campo aos serviços da Secretaria.",
+    "role": "Participei da análise, implementação, testes e evolução de funcionalidades no frontend mobile e no backend, conectando interfaces, APIs, dados e regras de negócio e acesso. Minha atuação Full Stack acompanhou o ciclo de desenvolvimento da solução em equipe.",
+    "sections": [
+      {
+        "title": "Funcionalidades do projeto",
+        "text": "Consultas de contribuintes, documentos fiscais, placas e extrato fiscal; retenção e liberação de mercadorias, lavratura de termos e geração de documentos. O aplicativo também contempla leitura de códigos e recursos de biometria."
+      },
+      {
+        "title": "Mobile e arquitetura",
+        "text": "C# e XAML com .NET 9 e .NET MAUI, arquitetura MVVM, CommunityToolkit, navegação com MAUI Shell e injeção de dependência. A solução separa domínio, infraestrutura e apresentação, com alvos configurados para Android, iOS e Windows."
+      },
+      {
+        "title": "Backend e persistência",
+        "text": "Serviços em C#, .NET Framework 4.8 e ASP.NET Web API 2, organizados em módulos, serviços e repositórios, com separação entre comandos e consultas. A persistência utiliza Oracle; o aplicativo acessa os dados por meio das APIs."
+      },
+      {
+        "title": "APIs e integrações",
+        "text": "Comunicação REST/JSON com Refit e HttpClient, políticas de resiliência com Polly e tratamento de sessão, erros e logs. Integrações com serviços de fiscalização, cadastros, documentos fiscais, arrecadação e extrato fiscal."
+      },
+      {
+        "title": "Qualidade e colaboração",
+        "text": "O projeto utiliza Maestro para testes de interface mobile e MSTest no backend, além de análise estática com Qodana e SonarAnalyzer. O trabalho é apoiado por Git, revisão de Pull Requests no Azure DevOps/TFS e builds com .NET SDK/MSBuild."
+      }
+    ],
+    "tags": [
+      "C#",
+      ".NET MAUI",
+      "XAML",
+      "MVVM",
+      "ASP.NET Web API",
+      "REST/JSON",
+      "Oracle",
+      "Refit",
+      "Polly",
+      "Maestro",
+      "MSTest"
+    ]
+  },
+  "Nota Potiguar": {
+    "category": "SEFAZ-RN · CIDADANIA FISCAL · EQUIPE",
+    "intro": "Programa de cidadania fiscal da SEFAZ do Rio Grande do Norte. O aplicativo aproxima o cidadão dos serviços ligados às notas fiscais, aos sorteios e aos benefícios do programa.",
+    "role": "Participei do redesenvolvimento do aplicativo em equipe, atuando em interfaces, frontend mobile, backend, integrações, validações e regras de negócio. Contribuí para funcionalidades e fluxos da experiência do usuário, desde a implementação até os testes e a evolução da solução.",
+    "sections": [
+      {
+        "title": "Funcionalidades do projeto",
+        "text": "Consulta de notas fiscais vinculadas ao CPF, leitura de QR Codes e acesso ao DANFE. A solução permite acompanhar sorteios, bilhetes, prêmios e descontos de IPVA, escolher uma instituição favorita e registrar reclamações."
+      },
+      {
+        "title": "Migração e arquitetura mobile",
+        "text": "Migração de uma solução legada em Ionic, AngularJS e Cordova para C# e .NET MAUI sobre .NET 9. O novo app utiliza C# Fluent Markup, CommunityToolkit, MVVM e MAUI Shell, com camadas de aplicação, domínio e infraestrutura. Os alvos configurados incluem Android, iOS, Windows e Mac Catalyst."
+      },
+      {
+        "title": "Backend e dados",
+        "text": "Backend em C#, .NET Framework 4.8 e ASP.NET Web API 2, organizado em comandos, consultas, contratos, serviços e repositórios. Utiliza Oracle e SQL Server via ADO.NET e MongoDB em funcionalidades específicas, além de tarefas em segundo plano com Hangfire. O app consulta os dados pelas APIs."
+      },
+      {
+        "title": "APIs e integrações",
+        "text": "Consumo de APIs REST/JSON com Refit e IHttpClientFactory, serialização com System.Text.Json e resiliência com Polly. O projeto contempla integração de login com gov.br e gerenciamento de sessão no aplicativo."
+      },
+      {
+        "title": "Design, testes e colaboração",
+        "text": "Figma para design; xUnit e Maestro no app, MSTest e Moq no backend. O projeto utiliza ILogger e Sentry no mobile, Git e Azure DevOps/TFS para tarefas e revisão de código, além de Visual Studio e ferramentas .NET para build."
+      }
+    ],
+    "tags": [
+      "C#",
+      ".NET MAUI",
+      "MVVM",
+      "ASP.NET Web API",
+      "APIs REST",
+      "Oracle",
+      "SQL Server",
+      "MongoDB",
+      "Refit",
+      "Polly",
+      "xUnit",
+      "Maestro",
+      "MSTest",
+      "Figma"
+    ]
+  },
+  "Extranet": {
+    "category": "SEFAZ-RN · WEB · EQUIPE",
+    "intro": "Aplicação web associada ao App Auditor, apresentada aqui sem telas internas ou código institucional.",
+    "role": "Participei da manutenção e evolução de funcionalidades no frontend e backend, com atenção a integrações, correções e regras de acesso.",
+    "tags": [
+      "C#",
+      "ASP.NET",
+      "SQL",
+      "Web"
+    ]
+  }
+};
   const dialog = document.createElement('dialog');
   dialog.className = 'project-dialog';
   dialog.setAttribute('aria-labelledby','project-dialog-title');
-  dialog.innerHTML = '<div class="project-dialog__inner"><button class="project-dialog__close" type="button" aria-label="Fechar detalhes">×</button><div class="project-dialog__meta"></div><h2 id="project-dialog-title"></h2><p class="project-dialog__intro"></p><h3>Minha atuação na equipe</h3><p class="project-dialog__role"></p><h3>Tecnologias e práticas</h3><ul class="project-dialog__tags"></ul><p class="project-dialog__note">Projeto institucional descrito sem código ou capturas internas. As marcas públicas exibidas não representam telas dos sistemas.</p></div>';
+  dialog.innerHTML = '<div class="project-dialog__inner"><button class="project-dialog__close" type="button" aria-label="Fechar detalhes">×</button><div class="project-dialog__meta"></div><h2 id="project-dialog-title"></h2><p class="project-dialog__intro"></p><h3>Minha atuação na equipe</h3><p class="project-dialog__role"></p><div class="project-dialog__sections"></div><h3>Tecnologias do projeto</h3><ul class="project-dialog__tags"></ul><p class="project-dialog__note">Projeto institucional descrito sem código ou capturas internas. As marcas públicas exibidas não representam telas dos sistemas.</p></div>';
   document.body.append(dialog);
   dialog.querySelector('button').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
@@ -199,12 +275,22 @@
       dialog.querySelector('h2').textContent = title;
       dialog.querySelector('.project-dialog__intro').textContent = data.intro;
       dialog.querySelector('.project-dialog__role').textContent = data.role;
+      dialog.querySelector('.project-dialog__sections').replaceChildren(...(data.sections || []).map((section) => {
+        const block = document.createElement('section');
+        const heading = document.createElement('h3');
+        const paragraph = document.createElement('p');
+        heading.textContent = section.title;
+        paragraph.textContent = section.text;
+        block.append(heading, paragraph);
+        return block;
+      }));
       dialog.querySelector('ul').replaceChildren(...data.tags.map((tag) => {
         const item = document.createElement('li');
         item.textContent = tag;
         return item;
       }));
       dialog.showModal();
+      dialog.querySelector('.project-dialog__inner').scrollTop = 0;
     });
   });
   observeOnce('.case, .p-case', (element) => element.classList.add('is-visible'), .12);

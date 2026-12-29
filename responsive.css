@@ -204,3 +204,8 @@
   .art-open { padding: 7px; border-radius: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .preview .word-inner { opacity: 1; } }
+@media (max-width: 420px) {
+  .preview .concept-flow { grid-template-columns: 1fr; justify-items: center; gap: 8px; }
+  .preview .concept-flow span { width: min(100%,210px); min-height: 36px; font-size: 12px; padding: 8px 12px; }
+  .preview .concept-flow b { transform: rotate(90deg); }
+}
